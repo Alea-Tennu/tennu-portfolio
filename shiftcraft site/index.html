@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShiftCraft — Web Design & Development</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f7f5;
+      --bg-hover: #f0f0ec;
+      --border: #e5e5e1;
+      --border-strong: #c8c8c2;
+      --text: #1a1a18;
+      --text-muted: #6b6b65;
+      --text-faint: #a0a09a;
+      --accent: #1a1a18;
+      --page-max: 720px;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Geist', 'Helvetica Neue', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── PAGE LAYOUT ── */
+    .page {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+
+    /* ── FADE IN ── */
+    .page > * {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+    .page > *:nth-child(1) { animation-delay: 0.05s; }
+    .page > *:nth-child(2) { animation-delay: 0.1s; }
+    .page > *:nth-child(3) { animation-delay: 0.15s; }
+    .page > *:nth-child(4) { animation-delay: 0.2s; }
+    .page > *:nth-child(5) { animation-delay: 0.25s; }
+    .page > *:nth-child(6) { animation-delay: 0.3s; }
+    .page > *:nth-child(7) { animation-delay: 0.35s; }
+    .page > *:nth-child(8) { animation-delay: 0.4s; }
+    .page > *:nth-child(9) { animation-delay: 0.45s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── HEADER ── */
+    .header { margin-bottom: 2.5rem; }
+
+    .page-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .page-title .icon {
+      font-size: 2rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .tagline {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .contact-pill:hover { border-color: var(--border-strong); color: var(--text); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 0; }
+
+    .section-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.1rem;
+    }
+
+    .section-heading .emoji { font-size: 1.1rem; }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 580px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects { display: flex; flex-direction: column; gap: 0; }
+
+    .project {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .project:first-child { border-top: 1px solid var(--border); }
+
+    .project-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-faint);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-name {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .meta-row {
+      font-size: 0.83rem;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .meta-label {
+      font-weight: 500;
+      color: var(--text-muted);
+      min-width: 44px;
+      font-size: 0.8rem;
+    }
+
+    .project-link {
+      font-size: 0.83rem;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: border-color 0.15s;
+    }
+    .project-link:hover { border-color: var(--text); }
+
+    .link-icon {
+      width: 12px;
+      height: 12px;
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
+    /* ── SERVICES TABLE ── */
+    .services-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .services-table th {
+      text-align: left;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .services-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .services-table tr:last-child td { border-bottom: none; }
+
+    .services-table td:first-child {
+      font-weight: 500;
+      color: var(--text);
+      width: 44%;
+    }
+
+    .services-table tr:hover td { background: var(--bg-hover); }
+
+    /* ── CONTACT SECTION ── */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .contact-list li {
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .contact-list .c-label {
+      font-weight: 500;
+      min-width: 72px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .contact-list a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: border-color 0.15s;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.83rem;
+    }
+    .contact-list a:hover { border-color: var(--text); }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .page { padding: 2.5rem 1.25rem 4rem; }
+      .page-title { font-size: 1.75rem; }
+      .services-table th:last-child,
+      .services-table td:last-child { display: none; }
+      .services-table td:first-child { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" role="main">
+
+    <!-- HEADER -->
+    <header class="header">
+      <h1 class="page-title">
+        <span class="icon">🖥️</span>
+        ShiftCraft — Web Design &amp; Development
+      </h1>
+      <p class="tagline">Building clean, fast, modern websites for local businesses.</p>
+      <a class="contact-pill" href="mailto:shiftcraftdev@email.com">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        shiftcraftdev@email.com
+      </a>
+    </header>
+
+    <hr class="divider" />
+
+    <!-- ABOUT -->
+    <section class="section" aria-labelledby="about-heading">
+      <h2 class="section-heading" id="about-heading">
+        <span class="emoji">👋</span> About
+      </h2>
+      <p class="about-text">
+        I'm Alea — a web designer and developer focused on creating sleek, high-performance websites. I work with local businesses who want a digital presence that actually converts.
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- PREVIOUS WORK -->
+    <section class="section" aria-labelledby="work-heading">
+      <h2 class="section-heading" id="work-heading">
+        <span class="emoji">🗂️</span> Previous Work
+      </h2>
+      <div class="projects">
+
+        <div class="project">
+          <div class="project-number">01</div>
+          <div class="project-name">Richard Scott Motors</div>
+          <div class="project-meta">
+            <div class="meta-row"><span class="meta-label">Type</span> Crew Van purchase website</div>
+            <div class="meta-row"><span class="meta-label">Stack</span> Webflow</div>
+            <div class="meta-row">
+              <span class="meta-label">Link</span>
+              <a class="project-link" href="https://fluffy-pie-353b74.netlify.app/" target="_blank" rel="noopener">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                Richard Scott Motors — Crew Vans Specialists
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-number">02</div>
+          <div class="project-name">JT Jewelers</div>
+          <div class="project-meta">
+            <div class="meta-row"><span class="meta-label">Type</span> Jewelry sales website</div>
+            <div class="meta-row"><span class="meta-label">Stack</span> Webflow</div>
+            <div class="meta-row">
+              <span class="meta-label">Link</span>
+              <a class="project-link" href="https://majestic-duckanoo-95d7f1.netlify.app/" target="_blank" rel="noopener">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                JT Jewellers — Custom Made to Order
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-number">03</div>
+          <div class="project-name">No Digging Steel Frame</div>
+          <div class="project-meta">
+            <div class="meta-row"><span class="meta-label">Type</span> Construction website</div>
+            <div class="meta-row"><span class="meta-label">Stack</span> Webflow</div>
+            <div class="meta-row">
+              <span class="meta-label">Link</span>
+              <a class="project-link" href="https://lighthearted-gecko-e7b745.netlify.app/" target="_blank" rel="noopener">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                No Digging Steel Frame | Ground Screw Foundations
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- WHAT I OFFER -->
+    <section class="section" aria-labelledby="offer-heading">
+      <h2 class="section-heading" id="offer-heading">
+        <span class="emoji">🔧</span> What I Offer
+      </h2>
+      <table class="services-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>User Interface Design</td>
+            <td>Wireframes, mockups, brand-aligned visuals</td>
+          </tr>
+          <tr>
+            <td>Web Development</td>
+            <td>Custom builds — fast, mobile-ready, clean web sites</td>
+          </tr>
+          <tr>
+            <td>Automated Reports &amp; Business Intelligence Dashboards</td>
+            <td>Track revenue as well as the jobs bringing in the most revenue</td>
+          </tr>
+          <tr>
+            <td>AI Voice Receptionist</td>
+            <td>Receptionist that returns all missed calls and sets appointments</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- LET'S WORK TOGETHER -->
+    <section class="section" aria-labelledby="contact-heading">
+      <h2 class="section-heading" id="contact-heading">
+        <span class="emoji">💬</span> Let's Work Together
+      </h2>
+      <ul class="contact-list">
+        <li>
+          <span class="c-label">Email</span>
+          <a href="mailto:shiftcraftdev@gmail.com">shiftcraftdev@gmail.com</a>
+        </li>
+        <li>
+          <span class="c-label">Instagram</span>
+          <a href="https://instagram.com/aleatenu" target="_blank" rel="noopener">@aleatenu</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>ShiftCraft</span>
+      <span>Web Design &amp; Development</span>
+    </footer>
+
+  </main>
+</body>
+</html>
